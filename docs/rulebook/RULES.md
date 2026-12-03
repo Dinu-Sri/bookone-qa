@@ -1,8 +1,8 @@
-# BookOne business rulebook 1.0.0
+# BookOne business rulebook 1.1.0
 
 Generated from [the editable rule register](../../rules/rulebook.json). Edit the register, then run `pnpm rulebook:render`; do not maintain a second set of rule text here.
 
-Jurisdiction: Sri Lanka. Policy baseline: 2026-10-14. Last reviewed for extraction: 2026-10-14. **No independent expert approval or product acceptance is implied.**
+Jurisdiction: Sri Lanka. Policy baseline: 2026-10-14. Last reviewed for extraction: 2026-12-03. **No independent expert approval or product acceptance is implied.**
 
 Read [how to use and change this book](README.md), [expert review queue](REVIEW.md) and [source study](STUDY.md). Product study: v2.5.3 5becb2d plus v2.5.4 9b8e443 diff. Executed QA pin stays v2.5.3.
 
@@ -74,6 +74,12 @@ Read [how to use and change this book](README.md), [expert review queue](REVIEW.
 | [RB-INV-04](#rb-inv-04) | Opening balances are a reconciled accounting event | adopted-default | pending |
 | [RB-PUR-01](#rb-pur-01) | Import purchase and landed costs | adopted-default | pending |
 | [RB-SAL-01](#rb-sal-01) | Service and digital fulfilment | adopted-default | pending |
+| [RB-PAY-03](#rb-pay-03) | One payment may settle one invoice in several parts | product-contract | pending |
+| [RB-PAY-04](#rb-pay-04) | Third-party payments name the payer and the reason | product-contract | pending |
+| [RB-PAY-05](#rb-pay-05) | Money received before an invoice is a customer advance | product-contract | pending |
+| [RB-INV-05](#rb-inv-05) | A physical product is not sold at zero cost | product-contract | pending |
+| [RB-PUR-02](#rb-pur-02) | A mixed bill posts goods and services to their own places | product-contract | pending |
+| [RB-ACC-02](#rb-acc-02) | Reopening a closed month needs a reason and is logged | product-contract | pending |
 
 <a id="br-acc-01"></a>
 
@@ -1443,6 +1449,150 @@ Read [how to use and change this book](README.md), [expert review queue](REVIEW.
 
 **Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
 
+<a id="rb-pay-03"></a>
+
+## RB-PAY-03: One payment may settle one invoice in several parts
+
+**Revision 1; product-contract; policy effective 2026-12-03.** Product contract approved by the owner on 2026-12-03 (CoreGuard guide section 6.11).
+
+**Owner:** Accounting/product owner; Sri Lankan accountant for reporting treatment. **Applies to:** Any company that records customer receipts or supplier payments against documents.
+
+**Required behaviour:** (CoreGuard BR-1) One payment may be allocated to one invoice in several operations. All allocations from a payment never exceed the payment. All allocations to an invoice never exceed its total after credit notes. An allocation is never changed or deleted; undo is a reversing allocation.
+
+**Current product/evidence:** Planned for CoreGuard Step 8; not executed by QA. Extends BR-ACC-04, BR-SAL-02 and RB-PAY-02.
+
+**Example:** Receipt 70,800: allocate 40,000 today and 30,800 tomorrow without a second journal; a third allocation is rejected because the receipt is used up.
+
+**Sources:** [P-COREGUARD: docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md); OWNER-20261203: Owner approval to add the CoreGuard business rules BR-1 to BR-6.
+
+**Checks to inspect/extend:** No existing binding; add specification before acceptance. No existing QA case is bound; add a specification before acceptance. Mapping is not assertion execution or acceptance.
+
+**Known linked defects:** None assigned by this extraction; this is not a pass.
+
+**Expert review:** pending. Review on every relevant change; independent expert approval not yet recorded.
+
+**Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
+
+<a id="rb-pay-04"></a>
+
+## RB-PAY-04: Third-party payments name the payer and the reason
+
+**Revision 1; product-contract; policy effective 2026-12-03.** Product contract approved by the owner on 2026-12-03 (CoreGuard guide section 6.11).
+
+**Owner:** Accounting/product owner; Sri Lankan accountant for reporting treatment. **Applies to:** Any company that records customer receipts or supplier payments against documents.
+
+**Required behaviour:** (CoreGuard BR-2) A payment from a party other than the invoice customer is a third-party payment. Payer, reason (parent company, group company, director or owner, insurer, family member, agent or broker, or other with a note) and reference are required. An attachment is required when the company setting says so (default on for gems and jewellery, and real estate). The invoice stays in the customer name. A refund goes to the payer unless an owner or admin approves otherwise with a reason and an attachment.
+
+**Current product/evidence:** Planned for CoreGuard Step 8; not executed by QA.
+
+**Example:** Parent company P pays 70,800 for customer C with reason parent company and reference NH/PAY/2026/014: Dr bank 70,800, Cr AR of C 70,800. Without the reason or reference: rejected. Later refund of 2,360: to P allowed; to C rejected without approval.
+
+**Sources:** [P-COREGUARD: docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md); OWNER-20261203: Owner approval to add the CoreGuard business rules BR-1 to BR-6.
+
+**Checks to inspect/extend:** No existing binding; add specification before acceptance. No existing QA case is bound; add a specification before acceptance. Mapping is not assertion execution or acceptance.
+
+**Known linked defects:** None assigned by this extraction; this is not a pass.
+
+**Expert review:** pending. Expert to confirm the third-party handling and the attachment defaults (GC-001 question CA-Q10).
+
+**Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
+
+<a id="rb-pay-05"></a>
+
+## RB-PAY-05: Money received before an invoice is a customer advance
+
+**Revision 1; product-contract; policy effective 2026-12-03.** Product contract approved by the owner on 2026-12-03 (CoreGuard guide section 6.11).
+
+**Owner:** Accounting/product owner; Sri Lankan accountant for reporting treatment. **Applies to:** VAT-registered companies that record customer receipts.
+
+**Required behaviour:** (CoreGuard BR-3) For a VAT-registered company, money received from a customer before any invoice exists is recorded as a customer advance, not as an ordinary receipt on account.
+
+**Current product/evidence:** Planned for CoreGuard Step 8. Known gap: the product refuses advances with VAT, so VAT at receipt is not posted (product waiver CGW-0001).
+
+**Example:** Customer without an open invoice sends 23,600: an ordinary receipt is rejected with nothing posted; recording a customer advance is offered.
+
+**Sources:** [P-COREGUARD: docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md); OWNER-20261203: Owner approval to add the CoreGuard business rules BR-1 to BR-6.
+
+**Checks to inspect/extend:** No existing binding; add specification before acceptance. No existing QA case is bound; add a specification before acceptance. Mapping is not assertion execution or acceptance.
+
+**Known linked defects:** None assigned by this extraction; this is not a pass.
+
+**Expert review:** pending. Expert to decide whether output VAT is due when an advance is received and which document is issued (GC-001 question CA-Q1). See RB-LK-01.
+
+**Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
+
+<a id="rb-inv-05"></a>
+
+## RB-INV-05: A physical product is not sold at zero cost
+
+**Revision 1; product-contract; policy effective 2026-12-03.** Product contract approved by the owner on 2026-12-03 (CoreGuard guide section 6.11).
+
+**Owner:** Accounting/product owner; Sri Lankan accountant for reporting treatment. **Applies to:** Companies with Inventory enabled; stock-tracked physical products only.
+
+**Required behaviour:** (CoreGuard BR-4) A posted sale of a stock-tracked physical product must record a cost above zero. If no cost is known the sale is refused with a message that says how to set the cost.
+
+**Current product/evidence:** Product compliance is being checked in CoreGuard Step 8; not executed by QA.
+
+**Example:** Product with stock 5 and no cost: posting a sale of 1 is refused, with stock, journal and document unchanged. With cost 60: Dr cost of sales 60, Cr inventory 60.
+
+**Sources:** [P-COREGUARD: docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md); OWNER-20261203: Owner approval to add the CoreGuard business rules BR-1 to BR-6.
+
+**Checks to inspect/extend:** No existing binding; add specification before acceptance. No existing QA case is bound; add a specification before acceptance. Mapping is not assertion execution or acceptance.
+
+**Known linked defects:** None assigned by this extraction; this is not a pass.
+
+**Expert review:** pending. Review on every relevant change; independent expert approval not yet recorded.
+
+**Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
+
+<a id="rb-pur-02"></a>
+
+## RB-PUR-02: A mixed bill posts goods and services to their own places
+
+**Revision 1; product-contract; policy effective 2026-12-03.** Product contract approved by the owner on 2026-12-03 (CoreGuard guide section 6.11).
+
+**Owner:** Accounting/product owner; Sri Lankan accountant for reporting treatment. **Applies to:** Companies that record purchase bills; inventory part only with Inventory enabled.
+
+**Required behaviour:** (CoreGuard BR-5) On a purchase bill with goods and services, goods post to inventory (or clear goods received not billed) and services post to expense. Services never become stock value.
+
+**Current product/evidence:** Product compliance is being checked in CoreGuard Step 8; not executed by QA. Extends BR-PUR-01.
+
+**Example:** Bill with goods 600 and repair service 100: Dr inventory 600, Dr expense 100, Cr AP 700; stock value rises by 600 only.
+
+**Sources:** [P-COREGUARD: docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md); OWNER-20261203: Owner approval to add the CoreGuard business rules BR-1 to BR-6.
+
+**Checks to inspect/extend:** No existing binding; add specification before acceptance. No existing QA case is bound; add a specification before acceptance. Mapping is not assertion execution or acceptance.
+
+**Known linked defects:** None assigned by this extraction; this is not a pass.
+
+**Expert review:** pending. Review on every relevant change; independent expert approval not yet recorded.
+
+**Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
+
+<a id="rb-acc-02"></a>
+
+## RB-ACC-02: Reopening a closed month needs a reason and is logged
+
+**Revision 1; product-contract; policy effective 2026-12-03.** Product contract approved by the owner on 2026-12-03 (CoreGuard guide section 6.11).
+
+**Owner:** Accounting/product owner; Sri Lankan accountant for reporting treatment. **Applies to:** Every company that closes accounting months.
+
+**Required behaviour:** (CoreGuard BR-6) A closed month can be reopened only by an authorised person with a reason. Who, when and why are kept permanently.
+
+**Current product/evidence:** Implemented in the product by CoreGuard Step 2; product tests only, not executed by QA. Extends BR-ACC-06.
+
+**Example:** September closed. Reopen without a reason: refused and September stays closed. With the reason "missed supplier bill": reopened and the log shows the person, time and reason.
+
+**Sources:** [P-COREGUARD: docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md); OWNER-20261203: Owner approval to add the CoreGuard business rules BR-1 to BR-6.
+
+**Checks to inspect/extend:** No existing binding; add specification before acceptance. No existing QA case is bound; add a specification before acceptance. Mapping is not assertion execution or acceptance.
+
+**Known linked defects:** None assigned by this extraction; this is not a pass.
+
+**Expert review:** pending. Review on every relevant change; independent expert approval not yet recorded.
+
+**Changes:** Product/QA change record + independent expected fixture + new fingerprinted run; no retrospective rewrite of prior evidence.
+
 ## Source register
 
 Each source records its checked date, exact product SHA where relevant, locator and limitations. Official sources must be rechecked for the applicable transaction date. Short paraphrases are used; original documents are not copied into this public repository.
@@ -1726,3 +1876,19 @@ Owner instruction to extract product rules and fill gaps for Sri Lanka. Checked 
 Locator: This conversation2026-10-14: maintain human-readable editable rules; professional defaults permitted; future expert review requested.
 
 Limitations: Delegates product defaults; does not certify legal/accounting applicability or change production configuration.
+
+### OWNER-20261203
+
+Owner approval to add the CoreGuard business rules BR-1 to BR-6. Checked 2026-12-03; instruction.
+
+Locator: Coding conversation 2026-12-03: the owner was shown all six rules and replied "agree to all".
+
+Limitations: Product decision. It does not certify Sri Lankan VAT or accounting treatment.
+
+### P-COREGUARD
+
+[docs/coreguard/IMPLEMENTATION_GUIDE.md](https://github.com/Dinu-Sri/BookOne/blob/19c2500fb43bb6bb83ff9a1de07c8197ea2382a8/docs/coreguard/IMPLEMENTATION_GUIDE.md). Checked 2026-12-03; read.
+
+Locator: Section 6.11, BR-1 to BR-6; Steps 2, 7 and 8
+
+Limitations: Specification; no new execution or release acceptance.

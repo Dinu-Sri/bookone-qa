@@ -834,7 +834,7 @@
   "author": "independent-QA-agent",
   "productStudySha": "ead3a82170e7a34ad625ec6ef8434e5ae65b1609",
   "productStudyVersion": "2.5.12",
-  "rulebookVersion": "1.0.0",
+  "rulebookVersion": "1.1.0",
   "moneyConvention": "LKR, two decimal places; numerical examples in rupees unless oracle label says cents",
   "execution": "not-run",
   "acceptance": "not-assessed"
